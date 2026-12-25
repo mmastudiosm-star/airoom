@@ -1,182 +1,344 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f8ff">
-  <meta name="description" content="Lroom؛ کلاس آنلاین ساده و تعاملی با ارتباط صوتی و تصویری، تخته سفید و ابزار ارائه.">
-  <meta property="og:title" content="Lroom | کلاس آنلاین">
-  <meta property="og:description" content="فضایی روشن و ساده برای آموزش آنلاین و ارتباط زنده مدرس و دانش‌آموز.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://airoom.ir/">
-  <title>Lroom | کلاس آنلاین</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root{--ink:#17243d;--muted:#64748b;--line:#e4e9f4;--panel:#fff;--bg:#f6f8ff;--purple:#7059e8;--purple2:#8b7cf6;--cyan:#16b8c8;--green:#0f9f78;--max:1160px}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:88px}
-    body{margin:0;min-height:100vh;color:var(--ink);font-family:Vazirmatn,"IRANSansX","Segoe UI",Tahoma,sans-serif;background:radial-gradient(circle at 8% 12%,rgba(139,124,246,.13),transparent 25%),radial-gradient(circle at 91% 30%,rgba(22,184,200,.11),transparent 26%),linear-gradient(180deg,#fbfcff 0%,#f2f6ff 55%,#fff 100%);line-height:1.9}
-    a{color:inherit;text-decoration:none}button{font:inherit}
-    .container{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
-    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);border-bottom:1px solid rgba(220,227,241,.85);backdrop-filter:blur(16px)}
-    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{display:inline-flex;align-items:center;gap:11px;font-size:25px;font-weight:900;letter-spacing:-.6px;color:#24324e}
-    .brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#9a8bff,#45d3df);color:#fff;font-size:25px;font-weight:900;box-shadow:0 8px 22px rgba(112,89,232,.2)}
-    .navlinks{display:flex;align-items:center;gap:27px;color:#60708c;font-size:14px;font-weight:600}.navlinks a:hover{color:var(--purple)}
-    .nav-actions{display:flex;align-items:center;gap:10px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:10px 20px;border:1px solid transparent;border-radius:13px;font-weight:800;font-size:14px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
-    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(65,86,140,.13)}
-    .btn-primary{color:#fff;background:linear-gradient(110deg,#7562e9,#2bbbc9);box-shadow:0 9px 22px rgba(81,133,220,.2)}
-    .btn-soft{color:#5746c7;border-color:#ded9ff;background:#f3f0ff}.btn-outline{color:#33415e;background:#fff;border-color:#dfe5f1}
-    .menu-btn{display:none;width:43px;height:43px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:21px}
-    .hero{position:relative;overflow:hidden;padding:76px 0 74px}
-    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:54px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border:1px solid #d9f1eb;border-radius:999px;background:#effbf7;color:#138666;font-size:12px;font-weight:800}
-    .eyebrow-dot{width:8px;height:8px;border-radius:50%;background:#20bd8e;box-shadow:0 0 0 5px rgba(32,189,142,.12)}
-    h1{max-width:650px;margin:20px 0 15px;font-size:clamp(35px,5vw,60px);line-height:1.42;letter-spacing:-1.6px;color:#192844}
-    h1 .gradient{background:linear-gradient(100deg,#6e5ae5,#13aebb);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-copy{max-width:610px;color:#66758f;font-size:16px;line-height:2.15;margin:0 0 26px}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:11px}.hero-note{display:flex;align-items:center;gap:9px;color:#7b89a0;font-size:12px;margin-top:20px}.hero-note b{color:#148768}
-    .visual-wrap{position:relative;min-width:0}.glow{position:absolute;inset:8% 4%;background:linear-gradient(135deg,rgba(139,124,246,.2),rgba(22,184,200,.15));filter:blur(55px);border-radius:50%}
-    .demo-window{position:relative;border:1px solid #e0e7f2;border-radius:24px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 30px 80px rgba(48,65,112,.14);padding:17px;transform:perspective(1100px) rotateY(-4deg) rotateX(1deg)}
-    .window-bar{display:flex;align-items:center;justify-content:space-between;padding:1px 3px 14px;border-bottom:1px solid #e8edf6;color:#78869e;font-size:11px}
-    .window-dots{display:flex;gap:5px}.window-dots i{width:7px;height:7px;border-radius:50%;background:#c2ccdd}.window-label{display:flex;align-items:center;gap:7px}
-    .live-tag{color:#128b6e;background:#e8f9f3;padding:3px 8px;border-radius:20px}
-    .demo-body{display:grid;grid-template-columns:1.5fr .8fr;gap:11px;padding-top:14px}.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-    .video-tile{position:relative;min-height:128px;border-radius:14px;overflow:hidden;background:linear-gradient(145deg,#dce8ff,#bdcafa);display:flex;align-items:center;justify-content:center}
-    .video-tile:nth-child(2){background:linear-gradient(145deg,#d8f7f4,#b9e8e8)}.video-tile:nth-child(3){background:linear-gradient(145deg,#e7e4ff,#cbc5fa)}.video-tile:nth-child(4){background:linear-gradient(145deg,#deefff,#c7d8f4)}
-    .avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#9b8cff,#42cddd);color:#fff;font-weight:900;font-size:21px}
-    .tile-name{position:absolute;right:9px;bottom:8px;padding:2px 8px;border-radius:6px;background:rgba(29,43,70,.68);font-size:10px;color:#fff}
-    .demo-side{display:flex;flex-direction:column;gap:9px}.side-card{border:1px solid #e5eaf4;background:#fff;border-radius:12px;padding:11px}.side-title{font-size:11px;color:#35435d;font-weight:800;margin-bottom:8px}
-    .person{display:flex;align-items:center;gap:7px;margin:8px 0;color:#71809a;font-size:10px}.mini-avatar{width:22px;height:22px;border-radius:50%;background:#dce7fb;display:grid;place-items:center;color:#4d5e7d;font-size:9px}
-    .chat-line{height:6px;border-radius:9px;background:#e8edf6;margin:7px 0}.chat-line.short{width:55%}.chat-line.mid{width:78%}
-    .demo-controls{display:flex;justify-content:center;gap:9px;border-top:1px solid #e8edf6;padding-top:13px;margin-top:13px}.demo-control{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#eef2fb;font-size:13px}.demo-control.end{width:44px;border-radius:18px;background:#e85e78;color:white;font-size:10px}
-    .floating-card{position:absolute;left:-20px;bottom:32px;padding:12px 15px;border:1px solid #e4e9f4;border-radius:14px;background:#fff;box-shadow:0 15px 40px rgba(46,66,114,.14);font-size:11px;color:#52617d}.floating-card b{display:block;color:#168d70;font-size:14px;margin-bottom:2px}
-    .trust-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.trust-pill{background:#fff;border:1px solid #e6ebf4;border-radius:999px;padding:7px 12px;color:#6b7b95;font-size:11px;font-weight:700}
-    .section{padding:72px 0}.section-head{text-align:center;max-width:720px;margin:0 auto 36px}.section-kicker{color:#1b9aaa;font-size:12px;font-weight:900;letter-spacing:.3px}
-    h2{font-size:clamp(26px,3vw,38px);line-height:1.5;margin:8px 0 10px;letter-spacing:-.7px;color:#1c2a45}.section-head p{margin:0;color:#71809a;font-size:14px;line-height:2}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.feature{min-height:190px;padding:24px;border:1px solid #e5eaf4;border-radius:19px;background:linear-gradient(145deg,#fff,#fbfcff);box-shadow:0 8px 26px rgba(52,72,119,.035);transition:transform .2s,border-color .2s,box-shadow .2s}
-    .feature:hover{transform:translateY(-4px);border-color:#cbc5ff;box-shadow:0 15px 30px rgba(75,90,150,.09)}.feature-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#f0edff,#e7fbfc);border:1px solid #e8e5ff;margin-bottom:16px}
-    .feature h3{margin:0 0 7px;font-size:16px;color:#283753}.feature p{margin:0;color:#74829a;font-size:13px;line-height:2}
-    .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}.audience{padding:27px;border:1px solid #e4eaf4;border-radius:21px;background:linear-gradient(140deg,#fff,#f9fbff)}
-    .audience-top{display:flex;align-items:center;gap:14px;margin-bottom:15px}.audience-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:#f0edff;font-size:26px}.audience h3{font-size:19px;margin:0;color:#293752}.audience p{color:#71809a;font-size:13px;margin:0 0 14px;line-height:2}
-    .checks{list-style:none;padding:0;margin:0;display:grid;gap:9px;color:#52627d;font-size:13px}.checks li{display:flex;gap:9px;align-items:flex-start}.checks li::before{content:'✓';color:#149b78;font-weight:900}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;counter-reset:step}.step{position:relative;padding:24px;border-radius:18px;background:#fff;border:1px solid #e5eaf4;counter-increment:step}.step::before{content:'0' counter(step);display:block;color:#7d70e8;font-size:13px;font-weight:900;margin-bottom:13px;direction:ltr;text-align:right}.step h3{font-size:15px;margin:0 0 7px;color:#293752}.step p{margin:0;color:#71809a;font-size:13px;line-height:2}
-    .cta{padding:36px;border:1px solid #dedff9;border-radius:24px;background:radial-gradient(circle at 8% 10%,rgba(151,128,255,.13),transparent 34%),linear-gradient(115deg,#fff,#f0fbff);display:flex;align-items:center;justify-content:space-between;gap:25px;box-shadow:0 14px 40px rgba(61,89,142,.06)}
-    .cta h2{margin:0 0 5px}.cta p{margin:0;color:#71809a;font-size:13px}.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
-    .footer{border-top:1px solid #e5eaf3;background:rgba(255,255,255,.7);padding:25px 0;color:#7a879e;font-size:12px}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer-brand{font-size:20px;font-weight:900;color:#4e4a95}
-    @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:38px}.visual-wrap{max-width:650px;margin-inline:auto;width:100%}.hero{padding-top:55px}.features{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:680px){.container{width:min(var(--max),calc(100% - 30px))}.nav{height:66px}.navlinks{display:none;position:absolute;top:66px;right:15px;left:15px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 15px 35px rgba(30,48,90,.13);flex-direction:column;align-items:stretch;gap:13px}.navlinks.open{display:flex}.menu-btn{display:block}.nav-actions .btn-quiet{display:none}.brand{font-size:22px}.brand-mark{width:39px;height:39px}.hero{padding:45px 0 50px}.hero-copy{font-size:14px}.hero-actions .btn{flex:1}.demo-window{padding:10px;transform:none}.video-tile{min-height:90px}.demo-body{grid-template-columns:1.4fr .8fr;gap:7px}.side-card{padding:8px}.floating-card{left:4px;bottom:-22px}.section{padding:55px 0}.features{grid-template-columns:1fr}.feature{min-height:0}.split,.steps{grid-template-columns:1fr}.cta{padding:24px;align-items:flex-start;flex-direction:column}.cta-actions{width:100%}.cta-actions .btn{flex:1}.trust-row{gap:7px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8ff"><title>تست دو نفره رایگان | Lroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7ff;--card:#fff;--ink:#192844;--muted:#64748b;--line:#e2e8f3;--purple:#7562e9;--cyan:#25bcca;--green:#119b79;--red:#e45d73;--shadow:0 20px 55px rgba(43,62,111,.11)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 8% 5%,#ece9ff,transparent 28%),radial-gradient(circle at 90% 80%,#e0f9fb,transparent 30%),var(--bg);color:var(--ink);font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{width:min(1120px,calc(100% - 28px));margin:0 auto;padding:24px 0 46px}.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand-logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#9a8bff,#43d0df);color:white;font-size:25px}.tag{font-size:12px;color:#168b70;background:#e7f8f2;padding:6px 11px;border-radius:30px;font-weight:800}
+.card{max-width:680px;margin:0 auto;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:23px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}.card.wide{max-width:100%}.center{text-align:center}.icon{font-size:42px;margin-bottom:8px}.title{font-size:clamp(23px,3.8vw,32px);font-weight:900;margin:0 0 8px}.desc{color:var(--muted);line-height:2;margin:0 auto 22px;max-width:560px;font-size:14px}.field{display:grid;gap:8px;text-align:right;margin:14px 0}.field label{font-size:13px;font-weight:800;color:#43516c}.field input{width:100%;padding:14px 15px;border:1px solid #dce3f0;border-radius:13px;background:#fbfcff;color:var(--ink);outline:none}.field input:focus{border-color:#988af5;box-shadow:0 0 0 4px rgba(117,98,233,.1)}
+.btn{border:0;border-radius:13px;padding:13px 18px;font-weight:800;min-height:47px}.primary{background:linear-gradient(105deg,var(--purple),var(--cyan));color:white;box-shadow:0 9px 22px rgba(91,119,220,.2)}.soft{background:#f0efff;color:#5d50c4;border:1px solid #dfdcff}.danger{background:#fff0f2;color:#bd3850;border:1px solid #ffd6dd}.full{width:100%}.status{margin-top:14px;padding:11px 13px;border-radius:11px;background:#f1f5fb;color:#5b6b85;font-size:13px;line-height:1.8}.status.error{background:#fff0f1;color:#b3344e}.status.good{background:#eaf9f3;color:#0c805f}.hidden{display:none!important}
+.wait-icon{width:72px;height:72px;margin:4px auto 15px;border-radius:22px;display:grid;place-items:center;background:#f0efff;font-size:34px}.spinner{width:28px;height:28px;border:3px solid #deddf4;border-top-color:var(--purple);border-radius:50%;display:inline-block;animation:spin .85s linear infinite;vertical-align:middle;margin-left:8px}@keyframes spin{to{transform:rotate(360deg)}}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.room-head h1{margin:0;font-size:22px}.room-id{color:#6657d4;background:#f0efff;padding:5px 10px;border-radius:9px;font:700 12px ui-monospace,monospace;direction:ltr}.sharebox{display:flex;gap:8px;align-items:center;padding:11px;background:#f7f9ff;border:1px dashed #cfd7e8;border-radius:13px;margin-bottom:16px}.sharebox input{flex:1;min-width:0;border:0;background:transparent;color:#4c5c78;direction:ltr;text-align:left;font-size:12px;outline:0}.sharebox button{white-space:nowrap}
+.room-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:15px}.media-card,.tool-card{background:#fbfcff;border:1px solid var(--line);border-radius:17px;padding:13px}.videos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.video-wrap{position:relative;background:#e9eef8;border-radius:13px;min-height:170px;aspect-ratio:16/10;overflow:hidden}.video-wrap video{width:100%;height:100%;object-fit:cover;background:#e9eef8}.video-label{position:absolute;right:9px;bottom:8px;color:#fff;background:#17243dcc;padding:4px 9px;border-radius:8px;font-size:11px}.video-wrap.remote::after{content:'در انتظار اتصال';position:absolute;inset:0;display:grid;place-items:center;color:#7b879e;font-size:13px;pointer-events:none}.video-wrap.remote.connected::after{display:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}.control{padding:10px 13px;border:1px solid #dfe5f1;border-radius:11px;background:#fff;color:#40506d;font-size:12px;font-weight:800}.control.active{background:#eaf8f3;border-color:#ccefe2;color:#0a8b67}.control.off{background:#fff0f2;border-color:#ffd7de;color:#bf3851}.subhead{font-size:14px;font-weight:900;margin:0 0 10px;color:#34435e}.tool-card{margin-bottom:12px}.tool-card p{color:var(--muted);font-size:12px;line-height:1.9;margin:6px 0}.student-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border:1px solid #e3e8f2;background:#fff;border-radius:11px;margin:7px 0}.student-row small{display:block;color:var(--muted);font-size:11px}.student-actions{display:flex;gap:6px;flex-wrap:wrap}.student-actions button{font-size:11px;padding:7px 9px;border-radius:8px}.board-wrap{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.board-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}.board-toolbar input{width:38px;height:34px;padding:2px;border:0;background:transparent}.board-toolbar button{padding:7px 10px}.board{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border:1px solid #dfe5ef;border-radius:10px;touch-action:none;cursor:crosshair}
+.footer-note{text-align:center;color:#8895aa;font-size:11px;margin:22px 0 0;line-height:1.9}.small{font-size:11px;color:#8591a7;line-height:1.9}.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:30px;background:#eef8f7;color:#15866c;font-size:11px;font-weight:800}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{font-size:12px;padding:9px 12px}
+@media(max-width:760px){.room-grid{grid-template-columns:1fr}.videos{grid-template-columns:1fr 1fr}.video-wrap{min-height:120px}.brand{margin-bottom:15px}.card{padding:20px}.room-head h1{font-size:19px}}
+@media(max-width:440px){.videos{grid-template-columns:1fr}.video-wrap{aspect-ratio:16/9}.sharebox{flex-wrap:wrap}.sharebox input{flex-basis:100%}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/" aria-label="صفحه اصلی Lroom"><span class="brand-mark">L</span><span>Lroom</span></a>
-      <nav class="navlinks" id="siteNav">
-        <a href="#features">امکانات</a><a href="#teachers">برای مدرس و دانش‌آموز</a><a href="#how">نحوه شروع</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="btn btn-quiet" href="/app.html">ورود به سامانه</a>
-        <a class="btn btn-primary" href="/free/">تست رایگان دو نفره</a>
-        <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو" aria-expanded="false">☰</button>
-      </div>
+<div class="shell">
+  <header class="brand"><a href="/" class="brand-logo" style="text-decoration:none;color:inherit"><span class="mark">L</span><span>Lroom <span style="font-size:12px;color:#8794aa;font-weight:600">تست دو نفره</span></span></a><span class="tag">P2P · حداکثر ۲ نفر</span></header>
+
+  <section id="creatorScreen" class="card center">
+    <div class="icon">🎓</div><h1 class="title">ساخت کلاس تست رایگان</h1>
+    <p class="desc">نام نمایشی خود را وارد کنید. پس از ساخت کلاس، لینک اختصاصی دانش‌آموز ساخته می‌شود و می‌توانید او را از اتاق انتظار بپذیرید.</p>
+    <div class="field"><label for="teacherName">نام نمایشی مدرس</label><input id="teacherName" maxlength="40" autocomplete="name" placeholder="مثلاً خانم احمدی"></div>
+    <button id="createRoomBtn" class="btn primary full">ساخت کلاس و ورود</button>
+    <div id="creatorStatus" class="status hidden"></div>
+    <p class="small" style="margin:16px 0 0">این فضای تست فقط برای دو نفر است و به حساب کاربری نیاز ندارد.</p>
+  </section>
+
+  <section id="studentJoinScreen" class="card center hidden">
+    <div class="icon">🎒</div><h1 class="title">ورود به کلاس تست</h1>
+    <p class="desc">برای درخواست ورود، نام نمایشی خود را وارد کنید. ابتدا در اتاق انتظار قرار می‌گیرید و پس از پذیرش مدرس وارد کلاس می‌شوید.</p>
+    <div class="room-id" id="studentRoomId" style="display:inline-block;margin-bottom:12px"></div>
+    <div class="field"><label for="studentName">نام نمایشی دانش‌آموز</label><input id="studentName" maxlength="40" autocomplete="name" placeholder="نام و نام خانوادگی"></div>
+    <button id="studentJoinBtn" class="btn primary full">ورود به اتاق انتظار</button>
+    <div id="studentJoinStatus" class="status hidden"></div>
+  </section>
+
+  <section id="studentWaitingScreen" class="card center hidden">
+    <div class="wait-icon">⏳</div><h1 class="title">اتاق انتظار</h1>
+    <p id="waitingMessage" class="desc">درخواست ورود شما ثبت شد. پس از پذیرش مدرس وارد کلاس می‌شوید.</p>
+    <div class="status"><span class="spinner"></span><span id="waitingStatusText">در حال بررسی حضور مدرس...</span></div>
+    <button id="cancelWaitingBtn" class="btn soft" style="margin-top:16px">لغو درخواست و خروج</button>
+  </section>
+
+  <section id="roomScreen" class="card wide hidden">
+    <div class="room-head"><div><h1 id="roomHeading">کلاس تست دونفره</h1><div class="small" id="roomSubheading">ارتباط مستقیم همتا‌به‌همتا</div></div><div class="top-actions"><span class="pill" id="connectionStatus">● آماده‌سازی</span><button id="endRoomBtn" class="btn danger">پایان کلاس</button></div></div>
+    <div id="teacherShareArea" class="hidden">
+      <div class="sharebox"><input id="studentShareLink" readonly aria-label="لینک دانش‌آموز"><button id="copyStudentLink" class="btn soft">کپی لینک دانش‌آموز</button></div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span> فضای ساده و تعاملی آموزش آنلاین</div>
-          <h1>کلاس آنلاین،<br><span class="gradient">ارتباط نزدیک‌تر</span> و یادگیری بهتر</h1>
-          <p class="hero-copy">Lroom فضایی برای برگزاری کلاس‌های آنلاین است؛ مدرس و دانش‌آموز می‌توانند با صدا و تصویر ارتباط بگیرند، روی تخته بنویسند و محتوای آموزشی را نمایش دهند.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/app.html">ورود به سامانه <span aria-hidden="true">←</span></a>
-            <a class="btn btn-soft" href="/free/">شروع تست دو نفره رایگان</a>
-            <a class="btn btn-outline" href="#features">مشاهده امکانات</a>
+    <div class="room-grid">
+      <div>
+        <div class="media-card">
+          <div class="videos">
+            <div class="video-wrap"><video id="localVideo" autoplay muted playsinline></video><span class="video-label" id="localVideoLabel">شما</span></div>
+            <div class="video-wrap remote" id="remoteVideoWrap"><video id="remoteVideo" autoplay playsinline></video><span class="video-label" id="remoteVideoLabel">طرف مقابل</span></div>
           </div>
-          <div class="hero-note"><span aria-hidden="true">✦</span><span><b>شروع آسان</b> با لینک اختصاصی کلاس و ابزارهای آموزشی</span></div>
-          <div class="trust-row"><span class="trust-pill">🎤 ارتباط صوتی</span><span class="trust-pill">📷 ارتباط تصویری</span><span class="trust-pill">📝 تخته سفید</span><span class="trust-pill">📽️ نمایش محتوا</span></div>
-        </div>
-        <div class="visual-wrap" aria-label="نمای گرافیکی محیط کلاس آنلاین">
-          <div class="glow"></div>
-          <div class="demo-window">
-            <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><div class="window-label"><span class="live-tag">● کلاس نمونه</span><span>اتاق آموزشی Lroom</span></div></div>
-            <div class="demo-body">
-              <div class="video-grid">
-                <div class="video-tile"><div class="avatar">م</div><span class="tile-name">مدرس</span></div>
-                <div class="video-tile"><div class="avatar">آ</div><span class="tile-name">دانش‌آموز</span></div>
-                <div class="video-tile"><div class="avatar">📝</div><span class="tile-name">تخته سفید</span></div>
-                <div class="video-tile"><div class="avatar">📽️</div><span class="tile-name">ارائه</span></div>
-              </div>
-              <div class="demo-side">
-                <div class="side-card"><div class="side-title">اعضای کلاس</div><div class="person"><span class="mini-avatar">م</span> مدرس کلاس</div><div class="person"><span class="mini-avatar">آ</span> دانش‌آموز</div></div>
-                <div class="side-card"><div class="side-title">ابزارهای آموزش</div><div class="chat-line mid"></div><div class="chat-line"></div><div class="chat-line short"></div><div class="chat-line mid"></div></div>
-              </div>
-            </div>
-            <div class="demo-controls"><span class="demo-control">🎤</span><span class="demo-control">📷</span><span class="demo-control">📝</span><span class="demo-control">📽️</span><span class="demo-control end">خروج</span></div>
+          <div class="controls">
+            <button id="micBtn" class="control active">🎤 میکروفون روشن</button>
+            <button id="cameraBtn" class="control active">📷 دوربین روشن</button>
+            <button id="saveDataBtn" class="control active">📶 صرفه‌جویی اینترنت: روشن</button>
+            <button id="projectorBtn" class="control">📽️ ویدیو پروژکتور</button>
+            <button id="remotePlayBtn" class="control hidden">🔊 فعال‌کردن صدای طرف مقابل</button>
+            <button id="boardToggleBtn" class="control active">📝 تخته سفید</button>
           </div>
-          <div class="floating-card"><b>کلاس دونفره رایگان</b><span>برای امتحان صدا، تصویر و ابزارهای آموزش</span></div>
+          <div id="mediaStatus" class="status hidden"></div>
+        </div>
+        <div id="boardPanel" class="board-wrap">
+          <div class="board-toolbar"><strong style="font-size:13px;margin-left:5px">تخته وایت‌برد مشترک</strong><input id="boardColor" type="color" value="#263b61" aria-label="رنگ قلم"><button id="boardClearBtn" class="btn soft">پاک‌کردن تخته</button></div>
+          <canvas id="board" class="board" width="1200" height="675"></canvas>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">امکانات LROOM</div><h2>ابزارهای کاربردی برای یک کلاس آنلاین</h2><p>امکانات اصلی کلاس در محیطی ساده و قابل‌استفاده کنار هم قرار گرفته‌اند.</p></div>
-        <div class="features">
-          <article class="feature"><div class="feature-icon">🎥</div><h3>دوربین و میکروفون</h3><p>ارتباط زندهٔ صوتی و تصویری بین مدرس و دانش‌آموز.</p></article>
-          <article class="feature"><div class="feature-icon">📶</div><h3>صرفه‌جویی اینترنت</h3><p>امکان کاهش کیفیت تصویر و نرخ فریم برای مصرف دادهٔ کمتر.</p></article>
-          <article class="feature"><div class="feature-icon">📝</div><h3>تخته وایت‌برد</h3><p>نوشتن و ترسیم هم‌زمان برای توضیح بهتر مطالب درسی.</p></article>
-          <article class="feature"><div class="feature-icon">📽️</div><h3>ویدیو پروژکتور</h3><p>نمایش صفحه یا محتوای آموزشی در جریان کلاس.</p></article>
-          <article class="feature"><div class="feature-icon">👩‍🏫</div><h3>پنل مدیریت دانش‌آموز</h3><p>مدرس می‌تواند وضعیت میکروفون و دوربین دانش‌آموز را مدیریت کند.</p></article>
-          <article class="feature"><div class="feature-icon">👥</div><h3>تست رایگان دونفره</h3><p>ساخت یک اتاق آزمایشی برای مدرس و یک دانش‌آموز با اتصال P2P.</p></article>
+      <aside>
+        <div class="tool-card" id="teacherPanel">
+          <h3 class="subhead">پنل مدیریت دانش‌آموز</h3>
+          <p id="studentPanelHint">با ورود دانش‌آموز، درخواست او در این قسمت نمایش داده می‌شود.</p>
+          <div id="studentRequestList"></div>
+          <div id="studentControlPanel" class="hidden">
+            <div class="student-row"><div><b id="studentPanelName">دانش‌آموز</b><small>شرکت‌کننده کلاس</small></div><span class="pill">متصل</span></div>
+            <div class="student-actions"><button id="remoteMicBtn" class="btn soft">درخواست قطع میکروفون</button><button id="remoteCamBtn" class="btn soft">درخواست قطع دوربین</button><button id="removeStudentBtn" class="btn danger">خروج دانش‌آموز</button></div>
+          </div>
         </div>
-      </div>
-    </section>
+        <div class="tool-card"><h3 class="subhead">وضعیت اتاق</h3><p id="roomStatusText">این اتاق فقط ظرفیت یک مدرس و یک دانش‌آموز را دارد.</p><p class="small">رسانه مستقیماً بین دو مرورگر جابه‌جا می‌شود؛ Supabase Realtime فقط برای حضور، سیگنال‌دهی و همگام‌سازی تخته استفاده می‌شود.</p></div>
+        <div class="tool-card"><h3 class="subhead">ابزارهای فعال</h3><p>📶 صرفه‌جویی اینترنت<br>🎥 دوربین و میکروفون<br>📝 تخته وایت‌برد<br>📽️ ویدیو پروژکتور<br>👩‍🏫 پنل مدیریت دانش‌آموز</p><p class="small">چت، ضبط، نظرسنجی، گزارش‌گیری و ابزارهای اضافی در این نسخه وجود ندارند.</p></div>
+      </aside>
+    </div>
+    <div id="roomNotice" class="status hidden"></div>
+  </section>
+  <footer class="footer-note">Lroom Free · کلاس آزمایشی دونفره · برای کیفیت بهتر، هر دو نفر از اینترنت پایدار و مرورگر به‌روز استفاده کنند.</footer>
+</div>
 
-    <section class="section" id="teachers">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">برای هر دو سوی کلاس</div><h2>تجربه‌ای روشن برای مدرس و دانش‌آموز</h2><p>هر نفر ابزارهای متناسب با نقش خود را در اختیار دارد.</p></div>
-        <div class="split">
-          <article class="audience"><div class="audience-top"><div class="audience-icon">👩‍🏫</div><div><h3>برای مدرس‌ها</h3><span style="color:var(--muted);font-size:12px">هدایت و مدیریت کلاس</span></div></div><p>کلاس را بسازید، لینک ورود را برای دانش‌آموز بفرستید و وضعیت حضور او را مدیریت کنید.</p><ul class="checks"><li>ساخت اتاق و ارسال لینک اختصاصی</li><li>پذیرش دانش‌آموز در اتاق انتظار</li><li>مدیریت میکروفون و دوربین</li><li>استفاده از تخته سفید و پروژکتور</li></ul></article>
-          <article class="audience"><div class="audience-top"><div class="audience-icon">🎓</div><div><h3>برای دانش‌آموزان</h3><span style="color:var(--muted);font-size:12px">حضور و مشارکت در کلاس</span></div></div><p>با لینک مدرس وارد اتاق انتظار شوید و پس از پذیرش، در کلاس شرکت کنید.</p><ul class="checks"><li>ورود با نام نمایشی</li><li>انتظار تا پذیرش توسط مدرس</li><li>ارتباط صوتی و تصویری</li><li>مشاهده تخته و محتوای ارائه‌شده</li></ul></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="how">
-      <div class="container">
-        <div class="section-head"><div class="section-kicker">شروع کار</div><h2>شروع کلاس در چند قدم ساده</h2><p>برای آزمایش ارتباط، از فضای تست رایگان دونفره استفاده کنید.</p></div>
-        <div class="steps">
-          <article class="step"><h3>ساخت اتاق توسط مدرس</h3><p>مدرس نام نمایشی خود را وارد می‌کند و لینک اختصاصی کلاس را می‌سازد.</p></article>
-          <article class="step"><h3>ارسال لینک به دانش‌آموز</h3><p>دانش‌آموز نام خود را وارد می‌کند و تا پذیرش مدرس در اتاق انتظار می‌ماند.</p></article>
-          <article class="step"><h3>شروع ارتباط مستقیم</h3><p>پس از پذیرش، صدا و تصویر به‌صورت همتا‌به‌همتا (P2P) برقرار می‌شود.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:8px">
-      <div class="container"><div class="cta"><div><h2>می‌خواهید Lroom را امتحان کنید؟</h2><p>یک اتاق دونفره رایگان بسازید و ابزارهای اصلی کلاس را آزمایش کنید.</p></div><div class="cta-actions"><a class="btn btn-primary" href="/free/">شروع تست رایگان</a><a class="btn btn-outline" href="/app.html">ورود به سامانه اصلی</a></div></div></div>
-    </section>
-  </main>
-  <footer class="footer"><div class="container footer-inner"><div class="footer-brand">Lroom</div><div>فضایی برای کلاس آنلاین و یادگیری تعاملی</div><div>© <span id="year"></span> Lroom</div></div></footer>
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const menuBtn = document.getElementById('menuBtn');
-    const siteNav = document.getElementById('siteNav');
-    menuBtn.addEventListener('click', () => {
-      const open = siteNav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
-    });
-    siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      siteNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); menuBtn.textContent='☰';
-    }));
-  </script>
-</body>
-</html>
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = 'https://txpxfrnolvqpcwdjsbhs.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_zwQudXu8pVQJ1Cz_IjwGXQ_9O67Kyu_';
+  const ICE_SERVERS = [
+    {urls:'stun:stun.l.google.com:19302'},
+    {urls:'stun:stun1.l.google.com:19302'}
+  ];
+  const $ = id => document.getElementById(id);
+  const views = ['creatorScreen','studentJoinScreen','studentWaitingScreen','roomScreen'];
+  let sb = null, channel = null, pc = null, localStream = null, screenStream = null;
+  let role = null, roomId = null, peerId = null, displayName = '', teacherPeerId = null, studentPeerId = null;
+  let accepted = false, lowData = true, micOn = true, cameraOn = true, boardDrawing = false, boardLast = null, localMediaPromise = null, requestedStudentMic = true, requestedStudentCamera = true;
+  let pendingCandidates = [], sentOffer = false, closing = false;
+  const $status = (id, message, kind='') => { const el=$(id); if(!el)return; el.textContent=message; el.className='status'+(kind?' '+kind:''); el.classList.remove('hidden'); };
+  function showView(id){ views.forEach(v=>$(v).classList.toggle('hidden',v!==id)); }
+  function cleanRoomId(v){return /^[a-zA-Z0-9_-]{4,48}$/.test(v||'')?v:null;}
+  function randomRoomId(){const a=new Uint32Array(1);crypto.getRandomValues(a);return 'test'+String(a[0]%9000000000+1000000000);}
+  function channelTopic(){return 'lroom-free-p2p-'+roomId;}
+  function participants(){ if(!channel)return []; const state=channel.presenceState(); return Object.values(state).flatMap(v=>Array.isArray(v)?v:[]); }
+  function getParticipant(id){return participants().find(p=>p.peerId===id);}
+  function setConnection(text,kind=''){const el=$('connectionStatus');el.textContent='● '+text;el.style.background=kind==='bad'?'#fff0f2':kind==='good'?'#eaf9f3':'#eef2ff';el.style.color=kind==='bad'?'#b3344e':kind==='good'?'#0c805f':'#5864ad';}
+  async function loadSupabase(){
+    if(window.supabase?.createClient)return window.supabase;
+    const urls=[
+      'https://gcore.jsdelivr.net/npm/@supabase/supabase-js@2',
+      'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+      'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+      'https://esm.sh/@supabase/supabase-js@2?bundle'
+    ];
+    let last;
+    for(const src of urls){
+      try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.async=true;s.onload=()=>window.supabase?.createClient?resolve():reject(new Error('SDK global missing'));s.onerror=()=>reject(new Error('CDN unavailable: '+src));document.head.appendChild(s);setTimeout(()=>reject(new Error('CDN timeout: '+src)),9000);}); if(window.supabase?.createClient)return window.supabase;}catch(e){last=e;}
+    }
+    throw last||new Error('Supabase SDK could not load');
+  }
+  async function initClient(){const sdk=await loadSupabase();sb=sdk.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:12}}});}
+  function subscribeChannel(){return new Promise((resolve,reject)=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;reject(new Error('مهلت اتصال به کانال کلاس تمام شد.'));}},15000);channel.subscribe(status=>{if(status==='SUBSCRIBED'&&!done){done=true;clearTimeout(timer);resolve();}else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)&&!done){done=true;clearTimeout(timer);reject(new Error('اتصال Realtime ناموفق بود: '+status));}});});}
+  async function openChannel(){
+    channel=sb.channel(channelTopic(),{config:{broadcast:{self:false,ack:true},presence:{key:peerId}}});
+    channel.on('presence',{event:'sync'},onPresenceChange).on('presence',{event:'join'},onPresenceChange).on('presence',{event:'leave'},onPresenceChange);
+    channel.on('broadcast',{event:'signal'},({payload})=>{void handleSignal(payload);});
+    channel.on('broadcast',{event:'admit'},({payload})=>{if(payload?.to===peerId)void onAdmitted();});
+    channel.on('broadcast',{event:'control'},({payload})=>{if(payload?.to===peerId)void handleControl(payload);});
+    channel.on('broadcast',{event:'room-event'},({payload})=>{if(payload?.to && payload.to!==peerId)return;void handleRoomEvent(payload);});
+    channel.on('broadcast',{event:'board'},({payload})=>{if(payload?.from!==peerId)drawRemoteSegment(payload);});
+    await subscribeChannel();
+  }
+  async function trackPresence(){await channel.track({peerId,role,name:displayName,joinedAt:Date.now(),state:role==='student'?'waiting':'ready'});}
+  async function broadcast(event,payload){if(!channel)throw new Error('کانال کلاس متصل نیست');const result=await channel.send({type:'broadcast',event,payload});if(result!=='ok'&&result?.status!=='ok')console.warn('Realtime broadcast status:',result);}
+  function livePeople(){return participants().filter(p=>p&&p.peerId);}
+  function refreshPresence(){
+    const people=livePeople();
+    const teachers=people.filter(p=>p.role==='teacher').sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)||String(a.peerId).localeCompare(String(b.peerId)));
+    const students=people.filter(p=>p.role==='student').sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)||String(a.peerId).localeCompare(String(b.peerId)));
+    // Best-effort arbitration for simultaneous joins: keep the earliest presence for each role.
+    if(role==='teacher' && teachers.length>1 && teachers[0].peerId!==peerId){void failAndLeave('این اتاق قبلاً توسط مدرس دیگری ساخته شده است.');return;}
+    if(role==='student' && students.length>1 && students[0].peerId!==peerId){void failAndLeave('ظرفیت دانش‌آموز این اتاق تکمیل است.');return;}
+    if(role==='teacher'){
+      const s=students[0];
+      if(s){studentPeerId=s.peerId;if(!accepted)renderStudentRequest(s);}
+      else if(!accepted){studentPeerId=null;$('studentRequestList').innerHTML='';$('studentPanelHint').textContent='هنوز دانش‌آموزی وارد اتاق انتظار نشده است.';$('studentControlPanel').classList.add('hidden');}
+    } else if(role==='student'){
+      const t=teachers[0];
+      if(t){teacherPeerId=t.peerId;$('waitingStatusText').textContent='مدرس '+(t.name||'')+' آنلاین است؛ منتظر پذیرش بمانید.';$('waitingMessage').textContent='درخواست شما برای مدرس ارسال شد. پس از پذیرش، وارد کلاس می‌شوید.';}
+      else{$('waitingStatusText').textContent='مدرس هنوز وارد اتاق نشده است؛ به محض حضور او منتظر پذیرش خواهید ماند.';}
+    }
+  }
+  function onPresenceChange(){refreshPresence();}
+  function renderStudentRequest(student){
+    $('studentPanelHint').textContent='یک درخواست ورود در اتاق انتظار وجود دارد.';
+    $('studentRequestList').innerHTML='';
+    const row=document.createElement('div');row.className='student-row';
+    const info=document.createElement('div');info.innerHTML='<b></b><small>در اتاق انتظار</small>';info.querySelector('b').textContent=student.name||'دانش‌آموز';
+    const btn=document.createElement('button');btn.className='btn primary';btn.textContent='پذیرش';btn.addEventListener('click',()=>void admitStudent(student.peerId));
+    row.append(info,btn);$('studentRequestList').append(row);
+  }
+  async function createRoom(){
+    const name=$('teacherName').value.trim();if(name.length<2){$status('creatorStatus','نام نمایشی را کامل وارد کنید.','error');return;}
+    const btn=$('createRoomBtn');btn.disabled=true;btn.textContent='در حال ساخت کلاس…';
+    try{
+      await initClient();role='teacher';displayName=name;peerId=crypto.randomUUID();roomId=randomRoomId();
+      await openChannel();
+      const existing=livePeople().filter(p=>p.role==='teacher');if(existing.length){throw new Error('در این اتاق یک مدرس فعال وجود دارد.');}
+      await trackPresence();
+      const link=new URL('/free/'+roomId,location.origin).href;
+      $('studentShareLink').value=link;$('teacherShareArea').classList.remove('hidden');
+      $('roomHeading').textContent='کلاس تست · '+name;$('roomSubheading').textContent='شما مدرس این اتاق هستید';$('localVideoLabel').textContent=name;
+      $('teacherPanel').classList.remove('hidden');showView('roomScreen');setConnection('منتظر دانش‌آموز','');
+      $('roomStatusText').textContent='لینک دانش‌آموز را کپی کنید و بفرستید. تا زمان پذیرش او، کلاس در انتظار می‌ماند.';
+      try{await ensureLocalMedia();}catch(e){$status('mediaStatus','دسترسی به دوربین/میکروفون برقرار نشد: '+e.message+'؛ می‌توانید از دکمه‌های دستگاه بعداً دوباره تلاش کنید.','error');}
+      refreshPresence();
+    }catch(e){$status('creatorStatus',e.message||'ساخت کلاس ناموفق بود.','error');if(channel){try{await sb.removeChannel(channel);}catch(_){}}channel=null;role=null;}
+    finally{btn.disabled=false;btn.textContent='ساخت کلاس و ورود';}
+  }
+  async function joinStudent(){
+    const name=$('studentName').value.trim();if(name.length<2){$status('studentJoinStatus','نام نمایشی را وارد کنید.','error');return;}
+    const btn=$('studentJoinBtn');btn.disabled=true;btn.textContent='در حال اتصال…';
+    try{
+      await initClient();role='student';displayName=name;peerId=crypto.randomUUID();
+      await openChannel();
+      const people=livePeople();
+      if(people.some(p=>p.role==='student'))throw new Error('این اتاق در حال حاضر یک دانش‌آموز دارد و ظرفیت آن تکمیل است.');
+      if(people.length>=2)throw new Error('ظرفیت این اتاق تکمیل است.');
+      await trackPresence();
+      $('localVideoLabel').textContent=name;$('roomHeading').textContent='کلاس تست · '+name;$('roomSubheading').textContent='در حال انتظار برای پذیرش مدرس';
+      showView('studentWaitingScreen');refreshPresence();
+    }catch(e){$status('studentJoinStatus',e.message||'ورود به اتاق ناموفق بود.','error');if(channel){try{await sb.removeChannel(channel);}catch(_){}}channel=null;role=null;}
+    finally{btn.disabled=false;btn.textContent='ورود به اتاق انتظار';}
+  }
+  async function ensureLocalMedia(){
+    if(localStream&&localStream.getTracks().some(t=>t.readyState==='live'))return localStream;
+    if(localMediaPromise)return localMediaPromise;
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('مرورگر یا اتصال امن HTTPS از دوربین پشتیبانی نمی‌کند.');
+    localMediaPromise=navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:lowData?320:640},height:{ideal:lowData?180:360},frameRate:{ideal:lowData?12:24,max:lowData?15:30}}})
+      .then(stream=>{localStream=stream;$('localVideo').srcObject=localStream;micOn=true;cameraOn=true;updateControlButtons();return localStream;})
+      .finally(()=>{localMediaPromise=null;});
+    return localMediaPromise;
+  }
+  async function admitStudent(id){
+    if(role!=='teacher'||!id)return;
+    studentPeerId=id;accepted=true;
+    await broadcast('admit',{to:id,teacherName:displayName});
+    $('studentControlPanel').classList.remove('hidden');$('studentPanelName').textContent=getParticipant(id)?.name||'دانش‌آموز';
+    $('studentPanelHint').textContent='دانش‌آموز پذیرفته شد.';$('studentRequestList').innerHTML='';
+    $('roomStatusText').textContent='دانش‌آموز پذیرفته شد؛ در حال برقراری ارتباط مستقیم.';
+    setConnection('در حال اتصال P2P');
+    await createTeacherOffer(id);
+  }
+  async function onAdmitted(){
+    accepted=true;showView('roomScreen');$('teacherShareArea').classList.add('hidden');$('teacherPanel').classList.add('hidden');$('projectorBtn').classList.add('hidden');$('roomHeading').textContent='کلاس تست · '+displayName;$('roomSubheading').textContent='مدرس شما را پذیرفته است؛ در حال اتصال…';
+    try{await ensureLocalMedia();}catch(e){$status('mediaStatus','برای ورود به کلاس اجازهٔ دوربین و میکروفون لازم است: '+e.message,'error');}
+    $('waitingStatusText').textContent='مدرس شما را پذیرفته است.';
+  }
+  function makePeerConnection(remoteId){
+    if(pc)return pc;
+    pc=new RTCPeerConnection({iceServers:ICE_SERVERS,iceCandidatePoolSize:2});
+    if(localStream)localStream.getTracks().forEach(track=>pc.addTrack(track,localStream));
+    pc.onicecandidate=event=>{if(event.candidate)void broadcast('signal',{from:peerId,to:remoteId,kind:'candidate',candidate:event.candidate});};
+    pc.ontrack=event=>{const stream=event.streams?.[0]||new MediaStream([event.track]);const rv=$('remoteVideo');rv.srcObject=stream;$('remoteVideoWrap').classList.add('connected');$('remoteVideoLabel').textContent=role==='teacher'?(getParticipant(remoteId)?.name||'دانش‌آموز'):(getParticipant(remoteId)?.name||'مدرس');$('studentPanelName').textContent=getParticipant(remoteId)?.name||'دانش‌آموز';const play=rv.play();if(play&&typeof play.catch==='function')play.catch(()=> $('remotePlayBtn').classList.remove('hidden'));};
+    pc.onconnectionstatechange=()=>{
+      const st=pc?.connectionState;
+      if(st==='connected'){setConnection('متصل · P2P','good');$('roomStatusText').textContent='ارتباط مستقیم بین دو دستگاه برقرار است.';}
+      else if(st==='failed'){setConnection('اتصال ناموفق','bad');$status('roomNotice','اتصال مستقیم برقرار نشد. ممکن است شبکهٔ یکی از دو نفر به TURN نیاز داشته باشد؛ این نسخه فعلاً از STUN استفاده می‌کند.','error');}
+      else if(st==='disconnected'){setConnection('ارتباط ناپایدار','bad');}
+      else if(st==='connecting'){setConnection('در حال اتصال');}
+    };
+    return pc;
+  }
+  async function createTeacherOffer(id){
+    if(sentOffer)return;sentOffer=true;
+    try{
+      await ensureLocalMedia();const conn=makePeerConnection(id);const offer=await conn.createOffer();await conn.setLocalDescription(offer);
+      await broadcast('signal',{from:peerId,to:id,kind:'offer',sdp:conn.localDescription});
+    }catch(e){sentOffer=false;$status('roomNotice','ساخت ارتباط P2P ناموفق بود: '+e.message,'error');}
+  }
+  async function flushCandidates(){if(!pc?.remoteDescription)return;for(const c of pendingCandidates.splice(0)){try{await pc.addIceCandidate(c);}catch(e){console.warn('ICE candidate rejected',e);}}}
+  async function handleSignal(payload){
+    if(!payload||payload.to!==peerId||payload.from===peerId)return;
+    try{
+      if(payload.kind==='offer'&&role==='student'){
+        teacherPeerId=payload.from;await ensureLocalMedia();const conn=makePeerConnection(teacherPeerId);
+        await conn.setRemoteDescription(new RTCSessionDescription(payload.sdp));await flushCandidates();
+        const answer=await conn.createAnswer();await conn.setLocalDescription(answer);
+        await broadcast('signal',{from:peerId,to:teacherPeerId,kind:'answer',sdp:conn.localDescription});
+        $('roomSubheading').textContent='ارتباط مستقیم با مدرس در حال برقراری است.';
+      }else if(payload.kind==='answer'&&role==='teacher'&&pc){
+        await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));await flushCandidates();
+      }else if(payload.kind==='candidate'){
+        const c=new RTCIceCandidate(payload.candidate);if(pc?.remoteDescription)await pc.addIceCandidate(c);else pendingCandidates.push(c);
+      }
+    }catch(e){console.error('P2P signaling error',e);$status('roomNotice','خطا در برقراری ارتباط مستقیم: '+e.message,'error');}
+  }
+  async function handleControl(payload){
+    if(role!=='student')return;
+    if(payload.action==='mic'&&localStream){localStream.getAudioTracks().forEach(t=>t.enabled=!!payload.enabled);micOn=!!payload.enabled;updateControlButtons();}
+    if(payload.action==='camera'&&localStream){localStream.getVideoTracks().forEach(t=>t.enabled=!!payload.enabled);cameraOn=!!payload.enabled;updateControlButtons();}
+    if(payload.action==='kick'){await leaveRoom(false);showView('studentJoinScreen');$status('studentJoinStatus','مدرس شما را از اتاق خارج کرد.','error');}
+  }
+  function updateControlButtons(){
+    const m=$('micBtn'),c=$('cameraBtn'),d=$('saveDataBtn');m.textContent=micOn?'🎤 میکروفون روشن':'🔇 میکروفون خاموش';m.className='control '+(micOn?'active':'off');
+    c.textContent=cameraOn?'📷 دوربین روشن':'🚫 دوربین خاموش';c.className='control '+(cameraOn?'active':'off');
+    d.textContent=lowData?'📶 صرفه‌جویی اینترنت: روشن':'📶 کیفیت عادی';d.className='control '+(lowData?'active':'');
+  }
+  async function toggleMic(){try{if(!localStream)await ensureLocalMedia();micOn=!micOn;localStream.getAudioTracks().forEach(t=>t.enabled=micOn);updateControlButtons();}catch(e){$status('mediaStatus',e.message,'error');}}
+  async function toggleCamera(){try{if(!localStream)await ensureLocalMedia();cameraOn=!cameraOn;localStream.getVideoTracks().forEach(t=>t.enabled=cameraOn);updateControlButtons();}catch(e){$status('mediaStatus',e.message,'error');}}
+  async function toggleLowData(){lowData=!lowData;if(localStream){const track=localStream.getVideoTracks()[0];if(track?.applyConstraints){try{await track.applyConstraints(lowData?{width:{ideal:320},height:{ideal:180},frameRate:{ideal:12,max:15}}:{width:{ideal:640},height:{ideal:360},frameRate:{ideal:24,max:30}});}catch(e){console.warn('Could not update camera constraints',e);}}}updateControlButtons();}
+  async function toggleProjector(){
+    if(role==='student'){return;}
+    try{
+      if(screenStream){screenStream.getTracks().forEach(t=>t.stop());return;}
+      if(!navigator.mediaDevices?.getDisplayMedia)throw new Error('مرورگر از اشتراک‌گذاری صفحه پشتیبانی نمی‌کند.');
+      screenStream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:lowData?10:20},audio:false});
+      const screenTrack=screenStream.getVideoTracks()[0];const sender=pc?.getSenders().find(s=>s.track?.kind==='video');
+      if(!sender)throw new Error('ابتدا باید دانش‌آموز متصل شود تا پروژکتور فعال شود.');
+      await sender.replaceTrack(screenTrack);$('localVideo').srcObject=screenStream;$('projectorBtn').classList.add('active');$('projectorBtn').textContent='⏹ توقف پروژکتور';
+      await broadcast('room-event',{action:'screen',active:true});
+      screenTrack.onended=()=>void stopProjector();
+    }catch(e){$status('mediaStatus',e.message,'error');if(screenStream){screenStream.getTracks().forEach(t=>t.stop());screenStream=null;}}
+  }
+  async function stopProjector(){if(!screenStream)return;const s=screenStream;screenStream=null;s.getTracks().forEach(t=>t.stop());try{const camera=localStream?.getVideoTracks()[0];const sender=pc?.getSenders().find(x=>x.track?.kind==='video');if(sender&&camera)await sender.replaceTrack(camera);$('localVideo').srcObject=localStream;}catch(e){console.warn(e);} $('projectorBtn').classList.remove('active');$('projectorBtn').textContent='📽️ ویدیو پروژکتور';if(channel)await broadcast('room-event',{action:'screen',active:false});}
+  async function handleRoomEvent(payload){
+    if(payload?.action==='ended'){await leaveRoom(false);showView('studentJoinScreen');$status('studentJoinStatus','مدرس کلاس را به پایان رساند.','error');}
+    if(payload?.action==='screen'&&role==='student')$('remoteVideoLabel').textContent=payload.active?'تصویر پروژکتور مدرس':'مدرس';
+  }
+  async function teacherControl(action,enabled){if(!studentPeerId)return;$('remoteMicBtn').disabled=true;$('remoteCamBtn').disabled=true;try{await broadcast('control',{to:studentPeerId,action,enabled});}catch(e){$status('roomNotice','ارسال فرمان ناموفق بود.','error');}finally{$('remoteMicBtn').disabled=false;$('remoteCamBtn').disabled=false;}}
+  async function toggleStudentMicPermission(){requestedStudentMic=!requestedStudentMic;$('remoteMicBtn').textContent=requestedStudentMic?'درخواست فعال‌سازی میکروفون':'درخواست قطع میکروفون';await teacherControl('mic',requestedStudentMic);}
+  async function toggleStudentCameraPermission(){requestedStudentCamera=!requestedStudentCamera;$('remoteCamBtn').textContent=requestedStudentCamera?'درخواست فعال‌سازی دوربین':'درخواست قطع دوربین';await teacherControl('camera',requestedStudentCamera);}
+  function setupBoard(){
+    const canvas=$('board'),ctx=canvas.getContext('2d');ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=4;
+    const pos=e=>{const r=canvas.getBoundingClientRect();return{x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};};
+    const draw=(a,b,color)=>{ctx.strokeStyle=color||$('boardColor').value;ctx.beginPath();ctx.moveTo(a.x*canvas.width,a.y*canvas.height);ctx.lineTo(b.x*canvas.width,b.y*canvas.height);ctx.stroke();};
+    canvas.addEventListener('pointerdown',e=>{boardDrawing=true;boardLast=pos(e);canvas.setPointerCapture(e.pointerId);});
+    canvas.addEventListener('pointermove',e=>{if(!boardDrawing||!boardLast)return;const next=pos(e),color=$('boardColor').value;draw(boardLast,next,color);if(channel)void broadcast('board',{from:peerId,a:boardLast,b:next,color});boardLast=next;});
+    const stop=()=>{boardDrawing=false;boardLast=null;};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('pointerleave',stop);
+    $('boardClearBtn').addEventListener('click',()=>{ctx.clearRect(0,0,canvas.width,canvas.height);if(channel)void broadcast('board',{from:peerId,clear:true});});
+    window.__freeDrawRemote=(p)=>{if(!p)return;if(p.clear){ctx.clearRect(0,0,canvas.width,canvas.height);return;}if(p.a&&p.b)draw(p.a,p.b,p.color);};
+  }
+  function drawRemoteSegment(payload){window.__freeDrawRemote?.(payload);}
+  async function copyLink(){const field=$('studentShareLink');try{await navigator.clipboard.writeText(field.value);$('copyStudentLink').textContent='کپی شد ✓';setTimeout(()=>$('copyStudentLink').textContent='کپی لینک دانش‌آموز',1800);}catch(e){field.select();document.execCommand('copy');}}
+  async function failAndLeave(message){$status('studentJoinStatus',message,'error');await leaveRoom(false);showView('studentJoinScreen');}
+  async function leaveRoom(announce=true){if(closing)return;closing=true;try{if(announce&&channel&&role==='teacher')await broadcast('room-event',{action:'ended',to:studentPeerId});if(channel)await channel.untrack();if(pc){pc.ontrack=null;pc.close();pc=null;}if(screenStream)screenStream.getTracks().forEach(t=>t.stop());if(localStream)localStream.getTracks().forEach(t=>t.stop());if(channel&&sb)await sb.removeChannel(channel);}catch(e){console.warn('Leave cleanup',e);}channel=null;localStream=null;screenStream=null;closing=false;}
+  $('createRoomBtn').addEventListener('click',createRoom);$('studentJoinBtn').addEventListener('click',joinStudent);
+  $('copyStudentLink').addEventListener('click',copyLink);$('micBtn').addEventListener('click',toggleMic);$('cameraBtn').addEventListener('click',toggleCamera);$('saveDataBtn').addEventListener('click',toggleLowData);
+  $('projectorBtn').addEventListener('click',toggleProjector);$('boardToggleBtn').addEventListener('click',()=>{$('boardPanel').classList.toggle('hidden');$('boardToggleBtn').classList.toggle('active');});
+  $('remoteMicBtn').addEventListener('click',toggleStudentMicPermission);$('remoteCamBtn').addEventListener('click',toggleStudentCameraPermission);$('remotePlayBtn').addEventListener('click',()=>{$('remoteVideo').play().then(()=>$('remotePlayBtn').classList.add('hidden')).catch(e=>$status('mediaStatus','پخش صدا هنوز فعال نشد: '+e.message,'error'));});$('removeStudentBtn').addEventListener('click',()=>void teacherControl('kick',false));
+  $('endRoomBtn').addEventListener('click',async()=>{await leaveRoom(true);showView('creatorScreen');$status('creatorStatus','کلاس به پایان رسید. برای ساخت کلاس جدید نام خود را وارد کنید.','good');});
+  $('cancelWaitingBtn').addEventListener('click',async()=>{await leaveRoom(false);showView('studentJoinScreen');$status('studentJoinStatus','درخواست ورود لغو شد.','');});
+  $('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')void joinStudent();});$('teacherName').addEventListener('keydown',e=>{if(e.key==='Enter')void createRoom();});
+  window.addEventListener('pagehide',()=>{if(channel){try{channel.untrack();}catch(e){}try{sb?.removeChannel(channel);}catch(e){}}if(pc)pc.close();if(localStream)localStream.getTracks().forEach(t=>t.stop());if(screenStream)screenStream.getTracks().forEach(t=>t.stop());});
+  async function boot(){
+    setupBoard();
+    const pathParts=location.pathname.split('/').filter(Boolean);
+    const params=new URLSearchParams(location.search);
+    const routed=params.get('room');
+    const pathRoom=pathParts[0]==='free'&&pathParts[1]&&pathParts[1]!=='index.html'?pathParts[1]:null;
+    roomId=cleanRoomId(routed||pathRoom);
+    if(routed&&roomId){history.replaceState(null,'',`/free/${encodeURIComponent(roomId)}`);}
+    if(roomId){$('studentRoomId').textContent=roomId;showView('studentJoinScreen');}
+    else{showView('creatorScreen');}
+    if(!navigator.onLine){if(roomId)$status('studentJoinStatus','اتصال اینترنت برقرار نیست.','error');else $status('creatorStatus','اتصال اینترنت برقرار نیست.','error');return;}
+  }
+  boot().catch(e=>{console.error(e);showView(roomId?'studentJoinScreen':'creatorScreen');$status(roomId?'studentJoinStatus':'creatorStatus',e.message||'خطای شروع برنامه','error');});
+})();
+</script>
+</body></html>
